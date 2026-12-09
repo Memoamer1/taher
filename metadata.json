@@ -1,0 +1,6 @@
+{
+  "name": "VeriHire — AI Semantic E-Recruitment Platform",
+  "description": "AI-powered e-recruitment platform featuring semantic job matching, explainable AI (XAI) match breakdowns, and verified skill badges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

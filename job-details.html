@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Details — VeriHire AI Semantic E-Recruitment</title>
+    <meta
+      name="description"
+      content="View role requirements, semantic AI match compatibility, and apply directly on VeriHire."
+    />
+
+    <!-- Google Fonts: Plus Jakarta Sans, DM Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3 CSS & Bootstrap Icons via CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Custom Theme CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Shared Dynamic Navbar -->
+    <header id="navbar-container"></header>
+
+    <main class="flex-grow-1 py-4 py-lg-5">
+      <div class="container">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="mb-4">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a href="jobs.html" class="text-decoration-none">Find Jobs</a></li>
+            <li id="breadcrumb-job-title" class="breadcrumb-item active" aria-current="page">Job Details</li>
+          </ol>
+        </nav>
+
+        <!-- Invalid / Missing Job ID Fallback -->
+        <div id="job-not-found" class="bg-white border rounded-3 p-5 text-center d-none">
+          <div class="vh-step-icon mx-auto mb-3">
+            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+          </div>
+          <h1 class="h4 fw-bold mb-2">Job Listing Not Found</h1>
+          <p class="text-muted mb-4 mx-auto" style="max-width: 48ch;">
+            The position you requested does not exist or may have been closed. Browse all active openings or inspect our top-matched role.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a href="jobs.html" class="btn btn-primary">
+              <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Browse Open Roles
+            </a>
+            <a href="job-details.html?id=1" class="btn btn-outline-primary">
+              View Top Match Role
+            </a>
+          </div>
+        </div>
+
+        <!-- Main Job Details Content -->
+        <div id="job-details-content" class="row g-4 d-none">
+          <!-- Left Column: Header + Role Details -->
+          <div class="col-lg-8 d-flex flex-column gap-4">
+            <!-- Job Header Card -->
+            <section class="vh-details-card">
+              <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-4 pb-4 border-bottom">
+                <div class="d-flex align-items-start gap-3">
+                  <div id="job-company-logo" class="vh-company-logo-lg" aria-hidden="true"></div>
+                  <div>
+                    <h1 id="job-title" class="h3 fw-bold mb-1"></h1>
+                    <div id="job-company-name" class="text-secondary fw-semibold mb-2"></div>
+                    <div class="vh-job-meta">
+                      <span id="job-work-mode" class="vh-mode-badge"></span>
+                      <span id="job-location"></span>
+                      <span id="job-posted-date"></span>
+                      <span id="job-applicants" class="vh-tabular"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex flex-wrap flex-md-column align-items-md-end gap-2 shrink-0">
+                  <span id="job-salary" class="fw-bold fs-5 text-dark vh-tabular"></span>
+                  <span id="job-type-level" class="small text-muted"></span>
+                </div>
+              </div>
+
+              <div class="pt-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex flex-wrap gap-2">
+                  <button
+                    id="apply-now-btn"
+                    type="button"
+                    class="btn btn-primary px-4"
+                    data-bs-toggle="modal"
+                    data-bs-target="#applyJobModal"
+                  >
+                    <i class="bi bi-send me-1" aria-hidden="true"></i> Apply Now
+                  </button>
+                  <button
+                    id="save-job-btn"
+                    type="button"
+                    class="btn btn-outline-primary vh-save-btn"
+                  >
+                    <i class="bi bi-bookmark me-1" aria-hidden="true"></i>
+                    <span>Save Job</span>
+                  </button>
+                </div>
+
+                <a href="jobs.html" class="small fw-semibold text-decoration-none text-secondary">
+                  <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to all roles
+                </a>
+              </div>
+            </section>
+
+            <!-- Description, Responsibilities & Requirements -->
+            <section class="vh-details-card">
+              <div class="mb-4">
+                <h2 class="h5 fw-bold mb-3">About the Role</h2>
+                <p id="job-description" class="text-secondary mb-0"></p>
+              </div>
+
+              <hr class="my-4" />
+
+              <div class="mb-4">
+                <h2 class="h5 fw-bold mb-3">Key Responsibilities</h2>
+                <ul id="job-responsibilities" class="vh-detail-list"></ul>
+              </div>
+
+              <hr class="my-4" />
+
+              <div class="mb-4">
+                <h2 class="h5 fw-bold mb-3">Requirements &amp; Qualifications</h2>
+                <ul id="job-requirements" class="vh-detail-list"></ul>
+              </div>
+
+              <hr class="my-4" />
+
+              <div>
+                <h2 class="h5 fw-bold mb-3">Required Skills</h2>
+                <div id="job-skills" class="d-flex flex-wrap gap-2"></div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Dedicated Container for Phase 3 XAI Match Score Card -->
+          <aside class="col-lg-4">
+            <div id="matchScoreContainer" class="vh-sticky-side">
+              <!-- Populated by renderMatchScoreCard(job.xaiBreakdown) in Phase 3,
+                   with a Phase 2 summary card rendered until Phase 3 is wired -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <!-- Apply Now Modal -->
+    <div class="modal fade" id="applyJobModal" tabindex="-1" aria-labelledby="applyJobModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+          <div class="modal-header border-bottom px-4 py-3">
+            <div>
+              <h5 class="modal-title fw-bold mb-0" id="applyJobModalLabel">Submit Application</h5>
+              <div id="apply-modal-subtitle" class="small text-muted"></div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="applyJobForm">
+            <div class="modal-body p-4">
+              <div id="apply-success-alert" class="alert alert-success d-none small mb-3" role="alert">
+                <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>
+                <span id="apply-success-text"></span>
+              </div>
+
+              <div class="mb-3">
+                <label for="applicantName" class="form-label fw-semibold small">Full Name</label>
+                <input type="text" class="form-control" id="applicantName" placeholder="e.g. Omar Hassan" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="applicantEmail" class="form-label fw-semibold small">Email Address</label>
+                <input type="email" class="form-control" id="applicantEmail" placeholder="omar.hassan@example.com" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="applicantResume" class="form-label fw-semibold small">CV / Resume (PDF or DOCX)</label>
+                <input type="file" class="form-control" id="applicantResume" accept=".pdf,.doc,.docx" />
+                <div class="form-text">Optional in demo mode — your VeriHire semantic profile is attached automatically.</div>
+              </div>
+
+              <div class="mb-0">
+                <label for="applicantNote" class="form-label fw-semibold small">Short Note to Recruiter</label>
+                <textarea
+                  class="form-control"
+                  id="applicantNote"
+                  rows="3"
+                  placeholder="Highlight relevant projects or verified skills..."
+                ></textarea>
+              </div>
+            </div>
+            <div class="modal-footer border-top px-4 py-3">
+              <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Close</button>
+              <button id="submit-application-btn" type="submit" class="btn btn-primary">
+                Send Application
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared Dynamic Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Application Scripts -->
+    <script src="js/mockData.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/job-details.js"></script>
+  </body>
+</html>

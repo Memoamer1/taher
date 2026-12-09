@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find Jobs — VeriHire AI Semantic E-Recruitment</title>
+    <meta
+      name="description"
+      content="Search and filter tech and business roles by AI semantic match score, work mode, experience level, and job type."
+    />
+
+    <!-- Google Fonts: Plus Jakarta Sans, DM Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3 CSS & Bootstrap Icons via CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Custom Theme CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Shared Dynamic Navbar -->
+    <header id="navbar-container"></header>
+
+    <main class="flex-grow-1">
+      <!-- Page Header + Real-Time Search Bar -->
+      <section class="vh-page-header">
+        <div class="container">
+          <div class="row align-items-center g-3">
+            <div class="col-lg-6">
+              <h1 class="h2 fw-bold mb-1">Explore Open Roles</h1>
+              <p class="text-muted mb-0">
+                Filter opportunities in real time by semantic AI match score, work mode, and seniority.
+              </p>
+            </div>
+            <div class="col-lg-6">
+              <div class="vh-search-bar">
+                <div class="input-group">
+                  <span class="input-group-text bg-transparent border-0 text-muted">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                  </span>
+                  <input
+                    id="filter-search-input"
+                    type="search"
+                    class="form-control"
+                    placeholder="Search by job title, skill (e.g. Python), or company..."
+                    aria-label="Search jobs in real time"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Workspace: Filter Sidebar + Job Results -->
+      <section class="py-4 py-lg-5">
+        <div class="container">
+          <!-- Mobile Filter Toggle -->
+          <div class="d-flex d-lg-none justify-content-between align-items-center mb-3">
+            <button
+              class="btn btn-outline-primary btn-sm"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#mobileFiltersCollapse"
+              aria-expanded="false"
+              aria-controls="mobileFiltersCollapse"
+            >
+              <i class="bi bi-sliders me-1" aria-hidden="true"></i>
+              Filters
+              <span id="mobile-filter-badge" class="badge bg-primary ms-1 d-none">0</span>
+            </button>
+
+            <select id="jobs-sort-mobile" class="form-select form-select-sm w-auto" aria-label="Sort jobs">
+              <option value="match-desc">Sort: Highest AI Match</option>
+              <option value="match-asc">Sort: Lowest AI Match</option>
+              <option value="title-asc">Sort: Title (A-Z)</option>
+            </select>
+          </div>
+
+          <div class="row g-4">
+            <!-- Sidebar Filters -->
+            <aside class="col-lg-3">
+              <div class="collapse d-lg-block" id="mobileFiltersCollapse">
+                <div class="vh-filter-sidebar">
+                  <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+                    <div class="d-flex align-items-center gap-2">
+                      <i class="bi bi-sliders text-primary" aria-hidden="true"></i>
+                      <h2 class="h6 fw-bold mb-0">Filter Roles</h2>
+                      <span id="active-filter-count" class="badge bg-primary-subtle text-primary d-none vh-tabular">0</span>
+                    </div>
+                    <button
+                      id="clear-filters-btn"
+                      type="button"
+                      class="btn btn-link btn-sm text-decoration-none p-0 fw-semibold"
+                    >
+                      Clear Filters
+                    </button>
+                  </div>
+
+                  <!-- Minimum AI Match Score Slider -->
+                  <div class="vh-filter-group">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <label for="min-match-range" class="vh-filter-heading mb-0">
+                        Min AI Match Score
+                      </label>
+                      <span id="min-match-value" class="vh-match-badge vh-match-mid py-1 px-2 vh-tabular">
+                        0%+
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      class="form-range"
+                      id="min-match-range"
+                      min="0"
+                      max="95"
+                      step="5"
+                      value="0"
+                    />
+                    <div class="d-flex justify-content-between small text-muted vh-tabular">
+                      <span>0%</span>
+                      <span>50%</span>
+                      <span>95%</span>
+                    </div>
+                  </div>
+
+                  <!-- Work Mode Checkboxes -->
+                  <div class="vh-filter-group">
+                    <div class="vh-filter-heading">Work Mode</div>
+                    <div class="d-flex flex-column gap-2">
+                      <div class="form-check">
+                        <input class="form-check-input filter-work-mode" type="checkbox" value="Remote" id="modeRemote" />
+                        <label class="form-check-label small" for="modeRemote">Remote</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input filter-work-mode" type="checkbox" value="Hybrid" id="modeHybrid" />
+                        <label class="form-check-label small" for="modeHybrid">Hybrid</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input filter-work-mode" type="checkbox" value="On-site" id="modeOnsite" />
+                        <label class="form-check-label small" for="modeOnsite">On-site</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Experience Level Checkboxes -->
+                  <div class="vh-filter-group">
+                    <div class="vh-filter-heading">Experience Level</div>
+                    <div class="d-flex flex-column gap-2">
+                      <div class="form-check">
+                        <input class="form-check-input filter-experience" type="checkbox" value="Junior" id="expJunior" />
+                        <label class="form-check-label small" for="expJunior">Junior</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input filter-experience" type="checkbox" value="Mid" id="expMid" />
+                        <label class="form-check-label small" for="expMid">Mid-Level</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input filter-experience" type="checkbox" value="Senior" id="expSenior" />
+                        <label class="form-check-label small" for="expSenior">Senior</label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Job Type Checkboxes -->
+                  <div class="vh-filter-group">
+                    <div class="vh-filter-heading">Job Type</div>
+                    <div class="d-flex flex-column gap-2">
+                      <div class="form-check">
+                        <input class="form-check-input filter-job-type" type="checkbox" value="Full-time" id="typeFullTime" />
+                        <label class="form-check-label small" for="typeFullTime">Full-time</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input filter-job-type" type="checkbox" value="Part-time" id="typePartTime" />
+                        <label class="form-check-label small" for="typePartTime">Part-time</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input filter-job-type" type="checkbox" value="Internship" id="typeInternship" />
+                        <label class="form-check-label small" for="typeInternship">Internship</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Results Column -->
+            <div class="col-lg-9">
+              <!-- Results Toolbar -->
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <div>
+                  <span id="jobs-count" class="fw-bold text-dark vh-tabular">Loading jobs...</span>
+                </div>
+
+                <div class="d-none d-lg-flex align-items-center gap-2">
+                  <label for="jobs-sort-desktop" class="small text-muted mb-0">Sort by:</label>
+                  <select id="jobs-sort-desktop" class="form-select form-select-sm w-auto">
+                    <option value="match-desc">Highest AI Match</option>
+                    <option value="match-asc">Lowest AI Match</option>
+                    <option value="title-asc">Title (A-Z)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Active Filter Chips -->
+              <div id="active-filter-chips" class="d-flex flex-wrap align-items-center gap-2 mb-4 d-none"></div>
+
+              <!-- Dynamic Jobs Grid -->
+              <div id="jobs-grid" class="row g-4">
+                <!-- Populated dynamically by js/jobs.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Dynamic Footer -->
+    <div id="footer-container"></div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Application Scripts -->
+    <script src="js/mockData.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/jobs.js"></script>
+  </body>
+</html>
